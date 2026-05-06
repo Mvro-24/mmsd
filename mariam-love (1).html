@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لـ Mariam 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&family=Scheherazade+New:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0612;
+    --rose: #e8547a;
+    --gold: #d4a96a;
+    --lilac: #c9a7eb;
+    --cream: #f5ead8;
+    --glass: rgba(255,255,255,0.04);
+    --glow: rgba(232,84,122,0.25);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── STARS ─── */
+  #stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: 0.1; transform: scale(1); } to { opacity: 0.9; transform: scale(1.4); } }
+
+  /* ─── FLOATING PETALS ─── */
+  .petal {
+    position: fixed;
+    font-size: 1.2rem;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 0;
+    opacity: 0.6;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ─── SCREENS ─── */
+  .screen {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .screen.hidden {
+    opacity: 0; pointer-events: none; transform: scale(0.96);
+  }
+
+  /* ─── PASSWORD SCREEN ─── */
+  #pw-screen {
+    background: radial-gradient(ellipse at 50% 40%, #1a0a2e 0%, #0a0612 70%);
+  }
+  .pw-card {
+    text-align: center;
+    padding: 3rem 2.5rem;
+    background: var(--glass);
+    border: 1px solid rgba(232,84,122,0.2);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 0 80px var(--glow), inset 0 1px 0 rgba(255,255,255,0.06);
+    animation: cardAppear 1s ease forwards;
+  }
+  @keyframes cardAppear {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .pw-moon {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  .pw-title {
+    font-family: 'Scheherazade New', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    letter-spacing: 1px;
+  }
+  .pw-sub {
+    font-size: 0.9rem;
+    color: rgba(245,234,216,0.5);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+  .pw-hint {
+    font-size: 0.78rem;
+    color: var(--lilac);
+    margin-bottom: 1.6rem;
+    background: rgba(201,167,235,0.08);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    border: 1px solid rgba(201,167,235,0.15);
+  }
+  .pw-hint span { color: var(--gold); font-weight: 700; letter-spacing: 1px; }
+
+  .pw-input {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(232,84,122,0.3);
+    border-radius: 12px;
+    color: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem;
+    text-align: center;
+    letter-spacing: 3px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    margin-bottom: 1.2rem;
+  }
+  .pw-input:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 20px var(--glow);
+  }
+  .pw-input.shake {
+    animation: shake 0.4s ease;
+    border-color: #ff4444;
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  .pw-btn {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, var(--rose), #c0395a);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px var(--glow);
+  }
+  .pw-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--glow); }
+  .pw-btn:active { transform: translateY(0); }
+
+  .pw-error {
+    margin-top: 1rem;
+    color: #ff6b8a;
+    font-size: 0.85rem;
+    height: 1.2rem;
+    transition: opacity 0.3s;
+  }
+
+  /* ─── MAIN SCREEN ─── */
+  #main-screen {
+    flex-direction: column;
+    background: var(--bg);
+    overflow-y: auto;
+    position: relative;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+  .main-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 6rem;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    animation: riseUp 1s ease 0.3s forwards;
+  }
+  @keyframes riseUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  .site-header h1 {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(2.8rem, 8vw, 4.5rem);
+    background: linear-gradient(135deg, var(--gold), var(--rose), var(--lilac));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+  }
+  .site-header p {
+    color: rgba(245,234,216,0.45);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 1.5rem 0;
+    justify-content: center;
+  }
+  .divider::before,.divider::after {
+    content: '';
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(90deg, transparent, var(--rose));
+  }
+  .divider::after { background: linear-gradient(90deg, var(--rose), transparent); }
+  .divider span { color: var(--rose); font-size: 1.2rem; }
+
+  /* ─── SONG PLAYER ─── */
+  .song-card {
+    background: var(--glass);
+    border: 1px solid rgba(232,84,122,0.18);
+    border-radius: 20px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 2.5rem;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 0 40px rgba(232,84,122,0.08);
+    opacity: 0;
+    animation: riseUp 1s ease 0.7s forwards;
+  }
+  .song-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+  .song-icon {
+    width: 54px; height: 54px;
+    background: linear-gradient(135deg, var(--rose), #9b2d50);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px var(--glow);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { box-shadow: 0 4px 16px var(--glow); } 50% { box-shadow: 0 4px 30px rgba(232,84,122,0.5); } }
+  .song-info h3 {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+  }
+  .song-info p { font-size: 0.82rem; color: rgba(245,234,216,0.45); margin-top: 2px; }
+
+  /* Lyrics */
+  .lyrics-box {
+    background: rgba(0,0,0,0.25);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    border-right: 3px solid var(--rose);
+    max-height: 260px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rose) transparent;
+  }
+  .lyrics-box::-webkit-scrollbar { width: 4px; }
+  .lyrics-box::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 4px; }
+
+  .lyric-line {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.15rem;
+    line-height: 2.2;
+    color: rgba(245,234,216,0.75);
+    transition: color 0.4s, transform 0.4s;
+    cursor: default;
+    padding: 0.1rem 0;
+  }
+  .lyric-line.active {
+    color: var(--gold);
+    transform: translateX(-4px);
+    text-shadow: 0 0 20px rgba(212,169,106,0.4);
+  }
+  .lyric-line:hover { color: var(--cream); }
+
+  /* Player controls */
+  .player-controls {
+    display: flex; align-items: center; gap: 1rem;
+    margin-top: 1.2rem;
+  }
+  .play-btn {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--rose), #a02848);
+    border: none; border-radius: 50%;
+    color: white; font-size: 1rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 3px 12px var(--glow);
+    flex-shrink: 0;
+  }
+  .play-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px var(--glow); }
+  .progress-bar-wrap {
+    flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px;
+    cursor: pointer; position: relative;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 4px; width: 0%; transition: width 0.5s linear;
+  }
+  .time-display { font-size: 0.75rem; color: rgba(245,234,216,0.4); min-width: 50px; text-align: left; }
+
+  audio { display: none; }
+
+  /* ─── LOVE MESSAGE ─── */
+  .letter-card {
+    background: var(--glass);
+    border: 1px solid rgba(201,167,235,0.15);
+    border-radius: 20px;
+    padding: 2.5rem 2.2rem;
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    animation: riseUp 1s ease 1.1s forwards;
+    position: relative;
+    overflow: hidden;
+  }
+  .letter-card::before {
+    content: '❝';
+    position: absolute;
+    top: -0.5rem; right: 1.5rem;
+    font-size: 6rem;
+    color: rgba(232,84,122,0.06);
+    font-family: serif;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .letter-title {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.6rem;
+    color: var(--lilac);
+    margin-bottom: 1.8rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .letter-body p {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.12rem;
+    line-height: 2.1;
+    color: rgba(245,234,216,0.82);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .letter-body p.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .letter-sig {
+    margin-top: 2rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--rose);
+    text-align: left;
+    opacity: 0;
+    transition: opacity 1s ease 0.3s;
+  }
+  .letter-sig.visible { opacity: 1; }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    text-align: center;
+    margin-top: 4rem;
+    color: rgba(245,234,216,0.2);
+    font-size: 0.8rem;
+    opacity: 0;
+    animation: riseUp 1s ease 1.5s forwards;
+  }
+  .hearts-rain {
+    font-size: 1.4rem;
+    letter-spacing: 6px;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ─── UNLOCK ANIMATION ─── */
+  #unlock-overlay {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  #unlock-overlay.show { opacity: 1; pointer-events: all; }
+  #unlock-overlay.fadeout { opacity: 0; }
+  .unlock-heart {
+    font-size: 4rem;
+    animation: heartbeat 0.5s ease infinite alternate;
+  }
+  @keyframes heartbeat { from { transform: scale(1); } to { transform: scale(1.2); } }
+  .unlock-text {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars background -->
+<canvas id="stars"></canvas>
+
+<!-- Floating petals -->
+<div id="petals"></div>
+
+<!-- Unlock animation overlay -->
+<div id="unlock-overlay">
+  <div class="unlock-heart">💖</div>
+  <div class="unlock-text">أهلاً يا Mariam…</div>
+</div>
+
+<!-- ═══ PASSWORD SCREEN ═══ -->
+<div class="screen" id="pw-screen">
+  <div class="pw-card">
+    <span class="pw-moon">🌙</span>
+    <h1 class="pw-title">لـ Mariam</h1>
+    <p class="pw-sub">في هذا المكان الصغير حاجة مخصوصة ليكِ<br>بس محتاجة تعرفي الرقم السري الأول 🌹</p>
+    <div class="pw-hint">
+      تلميحة: <span>تاريخ جميل في حياتنا</span><br>
+      <span style="font-size:0.72rem; color:rgba(245,234,216,0.35);">16/4/2008</span>
+    </div>
+    <input class="pw-input" type="password" id="pw-input" placeholder="أدخلي الباسورد هنا" maxlength="20" autocomplete="off" />
+    <button class="pw-btn" onclick="checkPw()">ادخلي 🔑</button>
+    <div class="pw-error" id="pw-error"></div>
+  </div>
+</div>
+
+<!-- ═══ MAIN SCREEN ═══ -->
+<div class="screen hidden" id="main-screen">
+  <div class="main-inner">
+
+    <!-- Header -->
+    <div class="site-header">
+      <h1>يا Mariam</h1>
+      <div class="divider"><span>🌹</span></div>
+      <p>كل كلمة هنا من قلبي ليكِ</p>
+    </div>
+
+    <!-- Song Card -->
+    <div class="song-card">
+      <div class="song-header">
+        <div class="song-icon" id="song-icon">🎵</div>
+        <div class="song-info">
+          <h3>ليلي — أمير عيد</h3>
+          <p>الأغنية اللي بتوصف إحساسي بيكِ</p>
+        </div>
+      </div>
+
+      <!-- Lyrics -->
+      <div class="lyrics-box" id="lyrics-box">
+        <div class="lyric-line" id="l0">من زمان نفسي أغني لك</div>
+        <div class="lyric-line" id="l1">وأحكي لك قد إيه أنا بحبك</div>
+        <div class="lyric-line" id="l2">وأمسك قلمي وأكتب لك</div>
+        <div class="lyric-line" id="l3">وأعمل أغنية بإسمك</div>
+        <div class="lyric-line" id="l4">وأسرح بعيد وأفتكرك</div>
+        <div class="lyric-line" id="l5">كل الكلام اللي جوايا مش كفاية</div>
+        <div class="lyric-line" id="l6">لما كنت واقفة معايا في بداية الطريق</div>
+        <div class="lyric-line" id="l7">والحلم كان لسه بعيد في عز يأسي</div>
+        <div class="lyric-line" id="l8">وكل الدنيا ماشية عكسي</div>
+        <div class="lyric-line" id="l9">عشانك أنا قادر أكمل</div>
+        <div class="lyric-line" id="l10">عشانك قادر أتحمل</div>
+        <div class="lyric-line" id="l11">وكل مرة بشوفك بحبك تاني من الأول</div>
+        <div class="lyric-line" id="l12">ليلى، ليلى، ليلى، ليلى</div>
+        <div class="lyric-line" id="l13">كنا أطفال وكبرنا</div>
+        <div class="lyric-line" id="l14">ومع بعض إحنا كملنا</div>
+        <div class="lyric-line" id="l15">حب ببراءة وسذاجة غلب الدنيا الكدابة</div>
+        <div class="lyric-line" id="l16">ولسه عايش جوايا بشوفك زي أول مرة</div>
+        <div class="lyric-line" id="l17">وكنت غيرهم كنت حرة</div>
+        <div class="lyric-line" id="l18">واللي في قلبك كان برّه</div>
+        <div class="lyric-line" id="l19">إنت كل حلم عدى واستخبى</div>
+        <div class="lyric-line" id="l20">وخرجتيه مني بزقة</div>
+        <div class="lyric-line" id="l21">بتشديني ودايماً سابقة</div>
+        <div class="lyric-line" id="l22">عشانك أنا قادر أكمل</div>
+        <div class="lyric-line" id="l23">عشانك قادر أتحمل</div>
+        <div class="lyric-line" id="l24">وكل مرة بشوفك بحبك تاني</div>
+        <div class="lyric-line" id="l25">ليلى، ليلى، ليلى، ليلى</div>
+      </div>
+
+      <!-- Controls -->
+      <div class="player-controls" style="direction: ltr;">
+        <button class="play-btn" id="play-btn" onclick="togglePlay()">▶</button>
+        <div class="progress-bar-wrap" onclick="seekAudio(event)">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="time-display" id="time-display">0:00</div>
+      </div>
+      <audio id="audio-player" preload="metadata" loop >
+          <source src="Layla.mp3" type="audio/mpeg">
+      </audio>
+      <p style="font-size:0.72rem;color:rgba(245,234,216,0.25);margin-top:0.8rem;text-align:center;">
+        🎵 ابحثي عن "ليلي أمير عيد" على يوتيوب وسمعيها وانتِ بتقري الرسالة 💖
+      </p>
+    </div>
+
+    <!-- Love Letter -->
+    <div class="letter-card">
+      <div class="letter-title">💌 رسالة من القلب</div>
+      <div class="letter-body" id="letter-body">
+        <p>يا Mariam،</p>
+        <p>مش عارف أبدأ منين، لأن الكلام لما بيجي من مكان حقيقي بيبقى صعب يتقال بسهولة… بس هحاول.</p>
+        <p>في ناس بتدخل حياتك وبتعدي زي ريح، وفي ناس بتدخل وبتغير فيكِ حاجة من جوّا من غير ما تحس. إنتِ من النوع التاني.</p>
+        <p>أنا مش بحبك لأنك جميلة — رغم إنك جميلة جداً — ولا لأنك كويسة — رغم إن قلبك أطيب من أي حاجة اتخيلتها. أنا بحبك لأنك إنتِ… لأن في حاجة فيكِ مش موجودة في أي حد تاني.</p>
+        <p>بحبك لما بتضحكي وعينيكِ بتضحك قبل بقكِ. بحبك لما بتزعلي وبعدين مش بتعرفي تفضلي زعلانة. بحبك لما بتنامي وإنتِ متطمنة إني جنبك.</p>
+        <p>فيه لحظات بشوفك فيها وبحس إن الدنيا كلها اتصغرت في حتة واحدة، وإني معاكِ في اللحظة دي كافي.</p>
+        <p>يا Mariam، إنتِ مش بس حبيبتي — إنتِ الواحة اللي بارجع ليها لما بتعبني الدنيا. إنتِ الهدوء اللي بدور عليه. إنتِ البيت.</p>
+        <p>وعدك إني هفضل أختار الابتسامة دي على وجهك، كل يوم، على أي حاجة تانية في الدنيا.</p>
+        <p>أحبك أوي يا Mariam. دايماً. 🌹</p>
+      </div>
+      <div class="letter-sig" id="letter-sig">— بحبك ❤️</div>
+    </div>
+
+    <!-- Footer -->
+    <div class="site-footer">
+      <div class="hearts-rain">🌙 ✨ 🌹 ✨ 🌙</div>
+      <p>صنعته بكل حبي ليكِ</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ─── STARS BACKGROUND ───
+(function(){
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    function resize(){
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    function makeStars(){
+        stars = [];
+        for(let i=0;i<180;i++){
+            stars.push({
+                x: Math.random()*canvas.width,
+                y: Math.random()*canvas.height,
+                r: Math.random()*1.5+0.3,
+                a: Math.random(),
+                da: (Math.random()*0.005+0.002)*(Math.random()<0.5?1:-1)
+            });
+        }
+    }
+    function draw(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        stars.forEach(s=>{
+            s.a += s.da;
+            if(s.a>1||s.a<0.05) s.da*=-1;
+            ctx.beginPath();
+            ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+            ctx.fillStyle=`rgba(255,255,255,${s.a})`;
+            ctx.fill();
+        });
+        requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize',()=>{ resize(); makeStars(); draw(); });
+    resize(); makeStars(); draw();
+})();
+
+// ─── FLOATING PETALS ───
+(function(){
+    const emojis = ['🌸','🌹','🌷','✨','💖','🌙'];
+    const container = document.getElementById('petals');
+    for(let i=0;i<16;i++){
+        const el = document.createElement('div');
+        el.className = 'petal';
+        el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        el.style.left = Math.random()*100 + 'vw';
+        el.style.animationDuration = (8+Math.random()*14) + 's';
+        el.style.animationDelay = (Math.random()*12) + 's';
+        el.style.fontSize = (0.8+Math.random()*1) + 'rem';
+        container.appendChild(el);
+    }
+})();
+
+// ─── PASSWORD & SETUP ───
+const CORRECT = '1642008';
+const audio = document.getElementById("audio-player");
+const lyricsLines = document.querySelectorAll(".lyric-line");
+let isPlaying = false;
+
+// توقيتات الأغنية بالثواني (تقريبية لأغنية ليلي)
+// تم زيادة كل توقيت بمقدار ثانيتين (مثلاً الـ 7 بقت 9)
+// التوقيتات الجديدة تبدأ من الثانية 20 بناءً على بداية الغناء
+const timings = [
+    20, 23, 28, 34, 36,        // من زمان نفسي أغني لك ... وأعمل أغنية بإسمك
+    38, 44, 46, 48, 52,        // وأسرح بعيد وأفتكرك ... الدنيا ماشية عكسي
+    61, 65, 69, 73,            // عشانك أنا قادر أكمل ... تاني من الأول
+    78, 93, 97, 101, 105,      // ليلى ليلى ... حب ببراءة وسذاجة
+    109, 113, 117, 121, 125,   // ولسه عايش جوايا ... بتشديني ودايماً سابقة
+    129, 133, 138, 143         // عشانك أنا قادر أكمل ... ليلى ليلى
+];
+
+function checkPw(){
+    const val = document.getElementById('pw-input').value.replace(/[^0-9]/g,'');
+    const err = document.getElementById('pw-error');
+    const input = document.getElementById('pw-input');
+
+    if(val === CORRECT){
+        err.textContent = '';
+        showUnlock();
+    } else {
+        input.classList.remove('shake');
+        void input.offsetWidth;
+        input.classList.add('shake');
+        err.textContent = '❌ الباسورد غلط، فكري كويس 😉';
+        setTimeout(()=>{ input.classList.remove('shake'); }, 500);
+    }
+}
+
+document.getElementById('pw-input').addEventListener('keydown', e=>{
+    if(e.key === 'Enter') checkPw();
+});
+
+function showUnlock(){
+    const overlay = document.getElementById('unlock-overlay');
+    overlay.classList.add('show');
+    setTimeout(()=>{
+        overlay.classList.add('fadeout');
+        document.getElementById('pw-screen').classList.add('hidden');
+        document.getElementById('main-screen').classList.remove('hidden');
+        setTimeout(()=>{ overlay.classList.remove('show','fadeout'); }, 800);
+        startLetterReveal();
+    }, 2200);
+}
+
+// ─── LETTER REVEAL ───
+function startLetterReveal(){
+    const paras = document.querySelectorAll('.letter-body p');
+    paras.forEach((p, i)=>{
+        setTimeout(()=>{ p.classList.add('visible'); }, 800 + i*900);
+    });
+    setTimeout(()=>{
+        document.getElementById('letter-sig').classList.add('visible');
+    }, 800 + paras.length * 900 + 500);
+}
+
+// ─── SYNCED PLAYER LOGIC ───
+function togglePlay(){
+    const btn = document.getElementById('play-btn');
+    const icon = document.getElementById('song-icon');
+
+    if(audio.paused){
+        audio.play();
+        isPlaying = true;
+        btn.textContent = '⏸';
+        icon.style.animation = 'pulse 0.8s ease-in-out infinite, spin 8s linear infinite';
+    } else {
+        audio.pause();
+        isPlaying = false;
+        btn.textContent = '▶';
+        icon.style.animation = 'pulse 2.5s ease-in-out infinite';
+    }
+}
+
+// مراقبة وقت الأغنية لتزامن الكلمات
+audio.addEventListener('timeupdate', () => {
+    if (!isPlaying) return;
+
+    const curr = audio.currentTime;
+    const dur = audio.duration || 227;
+
+    // تحديث شريط التقدم والوقت
+    const pct = (curr / dur) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    
+    const m = Math.floor(curr / 60);
+    const s = Math.floor(curr % 60);
+    document.getElementById('time-display').textContent = m + ':' + (s < 10 ? '0' : '') + s;
+
+    // البحث عن السطر المناسب للثانية الحالية
+    for(let i = 0; i < timings.length; i++){
+        if(curr >= timings[i] && (i === timings.length - 1 || curr < timings[i+1])){
+            // إذا وجدنا السطر، نقوم بتفعيله وتمرير الشاشة إليه
+            if(!lyricsLines[i].classList.contains('active')){
+                lyricsLines.forEach(line => line.classList.remove('active'));
+                lyricsLines[i].classList.add('active');
+                lyricsLines[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            break;
+        }
+    }
+});
+
+function seekAudio(e){
+  const bar = document.querySelector('.progress-bar-wrap');
+  const rect = bar.getBoundingClientRect();
+  
+  // حساب مكان الضغطة بدقة بالنسبة للشريط
+  let x = e.clientX - rect.left;
+  let pct = x / rect.width;
+  
+  // التأكد إن النسبة داخل النطاق الصحيح
+  pct = Math.max(0, Math.min(1, pct));
+
+  // التأكد من وجود الأغنية وجاهزيتها
+  if (audio && isFinite(audio.duration)) {
+    audio.currentTime = pct * audio.duration;
+  }
+}
+
+// إضافة أنيميشن الدوران للأيقونة برمجياً
+const style = document.createElement('style');
+style.textContent = '@keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }';
+document.head.appendChild(style);
+</script>
+</body>
+</html>
